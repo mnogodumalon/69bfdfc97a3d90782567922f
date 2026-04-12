@@ -100,6 +100,14 @@ export default function DashboardOverview() {
   const activeKonversationen = konversation.filter(k => k.fields.konversation_status?.key === 'aktiv').length;
   const expiredLinks = link.filter(l => l.fields.link_status?.key === 'abgelaufen').length;
 
+  // Build defaultValues for KonversationDialog when pre-filling Kontext
+  const konversationDefaultValues = useMemo(() => {
+    if (!newKonversationKontextId) return editKonversation?.fields;
+    return {
+      konversation_kontext_ref: createRecordUrl(APP_IDS.KONTEXT, newKonversationKontextId),
+    };
+  }, [newKonversationKontextId, editKonversation]);
+
   // Hooks must all be before early returns
   const kontextList = kontext;
   const konversationList = konversation;
@@ -150,14 +158,6 @@ export default function DashboardOverview() {
     setNewKonversationKontextId(kontextId ?? null);
     setKonversationDialogOpen(true);
   };
-
-  // Build defaultValues for KonversationDialog when pre-filling Kontext
-  const konversationDefaultValues = useMemo(() => {
-    if (!newKonversationKontextId) return editKonversation?.fields;
-    return {
-      konversation_kontext_ref: createRecordUrl(APP_IDS.KONTEXT, newKonversationKontextId),
-    };
-  }, [newKonversationKontextId, editKonversation]);
 
   return (
     <div className="space-y-6">

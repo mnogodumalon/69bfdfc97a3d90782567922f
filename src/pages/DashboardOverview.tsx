@@ -15,7 +15,7 @@ import {
   IconAlertCircle, IconTool, IconRefresh, IconCheck,
   IconPlus, IconPencil, IconTrash, IconMessages, IconTag,
   IconUsers, IconLink, IconBell, IconMessage,
-  IconFilter, IconX, IconCalendar,
+  IconFilter, IconX, IconCalendar, IconChevronRight, IconEye,
 } from '@tabler/icons-react';
 import { KontextDialog } from '@/components/dialogs/KontextDialog';
 import { KonversationDialog } from '@/components/dialogs/KonversationDialog';
@@ -161,6 +161,26 @@ export default function DashboardOverview() {
 
   return (
     <div className="space-y-6">
+      {/* Intent-Workflows */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="#/intents/konversation-starten" className="flex items-center gap-4 bg-card border border-border border-l-4 border-l-primary rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow no-underline">
+          <IconMessages size={24} className="text-primary shrink-0" />
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold text-sm text-foreground truncate">Neue Konversation starten</div>
+            <div className="text-xs text-muted-foreground mt-0.5">Kontext wählen, Parteien konfigurieren, Links generieren</div>
+          </div>
+          <IconChevronRight size={18} className="text-muted-foreground shrink-0" />
+        </a>
+        <a href="#/intents/konversation-ueberwachen" className="flex items-center gap-4 bg-card border border-border border-l-4 border-l-primary rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow no-underline">
+          <IconEye size={24} className="text-primary shrink-0" />
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold text-sm text-foreground truncate">Konversation überwachen & abschließen</div>
+            <div className="text-xs text-muted-foreground mt-0.5">Nachrichten prüfen, Links verwalten, Konversation abschließen</div>
+          </div>
+          <IconChevronRight size={18} className="text-muted-foreground shrink-0" />
+        </a>
+      </div>
+
       {/* KPI Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard
